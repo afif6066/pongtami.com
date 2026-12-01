@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff1f5" />
+  <title>কলেজে কি যাবে? — Moshiur Rahman Afif</title>
+  <style>
+    :root { --pink:#ff4f87; --deep:#d92e69; --ink:#342536; }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; min-height:100vh; font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;
+      color:var(--ink); background:radial-gradient(circle at 15% 15%,#ffe0eb 0,transparent 34%),
+      radial-gradient(circle at 90% 80%,#e7e2ff 0,transparent 35%),#fff8fa;
+      display:flex; flex-direction:column; align-items:center; overflow-x:hidden;
+    }
+    header { width:100%; text-align:center; padding:23px 14px 8px; }
+    .name { display:inline-block; font-weight:850; letter-spacing:.4px; font-size:clamp(17px,4vw,23px);
+      color:#a52c5b; padding:9px 18px; border:1px solid #ffd0df; border-radius:999px;
+      background:#ffffffb8; box-shadow:0 6px 24px #d94c7918; }
+    main { width:min(92vw,650px); flex:1; display:grid; place-items:center; padding:18px 0 42px; }
+    .panel { width:100%; position:relative; text-align:center; padding:clamp(25px,6vw,48px) clamp(17px,5vw,42px);
+      border:1px solid #ffffff; border-radius:30px; background:#ffffffd9; backdrop-filter:blur(12px);
+      box-shadow:0 22px 70px #9b45631c; overflow:hidden; }
+    .emoji { font-size:54px; line-height:1.2; margin-bottom:12px; }
+    h1 { margin:0 0 12px; font-size:clamp(27px,7vw,43px); line-height:1.25; color:#49283b; }
+    .sub { margin:0 auto; max-width:440px; color:#806879; font-size:clamp(15px,3.8vw,18px); line-height:1.7; }
+    .play-area { position:relative; height:155px; max-width:390px; margin:22px auto 0; }
+    .actions { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:18px; }
+    button { border:0; border-radius:999px; padding:14px 29px; min-width:125px; font-size:18px; font-weight:800;
+      cursor:pointer; touch-action:manipulation; box-shadow:0 9px 20px #4b18301c; transition:transform .16s,filter .16s; }
+    button:active { transform:scale(.96); }
+    #yesBtn { color:white; background:linear-gradient(135deg,#22b978,#11965e); }
+    #yesBtn:hover { filter:brightness(1.06); transform:translateY(-2px); }
+    #noBtn { color:white; background:linear-gradient(135deg,#ff729a,#ed3d75); position:relative; z-index:3; }
+    .hint { margin-top:0; font-size:13px; color:#a58b9a; }
+    .hidden { display:none !important; }
+    #success { animation:pop .55s cubic-bezier(.2,1.5,.5,1) both; }
+    .good { color:#159767; font-size:clamp(34px,9vw,54px); font-weight:950; margin:4px 0 8px; }
+    .congrats { font-size:clamp(22px,5vw,30px); margin:0 0 15px; }
+    .message { font-size:clamp(16px,4vw,19px); line-height:1.9; color:#70566a; margin:0 auto; max-width:470px; }
+    .badge { display:inline-block; margin-top:23px; background:#fff0c7; color:#8a5b00; border-radius:999px; padding:10px 17px; font-weight:800; }
+    .again { margin-top:22px; color:#fff; background:linear-gradient(135deg,#a879e8,#7954cf); }
+    .floating { position:fixed; pointer-events:none; z-index:10; animation:floatUp 2.7s ease-out forwards; font-size:23px; }
+    .confetti { position:fixed; top:-15px; width:9px; height:14px; z-index:9; pointer-events:none; animation:fall linear forwards; }
+    @keyframes pop { from{opacity:0;transform:scale(.82) translateY(15px)} to{opacity:1;transform:scale(1) translateY(0)} }
+    @keyframes floatUp { 0%{opacity:0;transform:translateY(0) scale(.6) rotate(0)} 15%{opacity:1} 100%{opacity:0;transform:translateY(-190px) scale(1.35) rotate(25deg)} }
+    @keyframes fall { to{transform:translateY(110vh) rotate(720deg);opacity:.9} }
+    footer { color:#ad91a1; font-size:12px; padding:0 12px 18px; text-align:center; }
+    @media(max-width:420px) { .play-area{height:170px} .actions{gap:10px} button{min-width:112px;padding:13px 20px;font-size:16px} }
+  </style>
+</head>
+<body>
+  <header><div class="name">Moshiur Rahman Afif ✨</div></header>
+  <main>
+    <section class="panel" id="question">
+      <div class="emoji">🏫</div>
+      <h1>কলেজে কি যাবে?</h1>
+      <p class="sub">আজকে কিন্তু ফাঁকি দেওয়া চলবে না! 😏<br>সত্যি করে উত্তর দাও...</p>
+      <div class="play-area" id="playArea">
+        <div class="actions" id="actions">
+          <button id="yesBtn" type="button">YES ❤️</button>
+          <button id="noBtn" type="button">NO 🙈</button>
+        </div>
+      </div>
+      <p class="hint">NO-তে ক্লিক করার চেষ্টা করো দেখি! 😂</p>
+    </section>
+
+    <section class="panel hidden" id="success">
+      <div class="emoji">🎓✨</div>
+      <div class="good">GOOD STUDENT!</div>
+      <p class="congrats">বাহ! অবশেষে একজন দায়িত্বশীল ছাত্রের দেখা পেলাম! 🥳</p>
+      <p class="message">কলেজে যাওয়ার সিদ্ধান্ত নেওয়ার জন্য তোমাকে নোবেল দেওয়া উচিত! 🏆<br><br>এবার আর ফাঁকি নয়—ব্যাগ নিয়ে কলেজে চলে যাও।<br>ভবিষ্যৎ তোমার জন্য অপেক্ষা করছে! 😎📚</p>
+      <div class="badge">আজকের সেরা ছাত্র ❤️</div><br>
+      <button class="again" id="againBtn" type="button">আবার শুরু করি ↻</button>
+    </section>
+  </main>
+  <footer>Made with ❤️ by Moshiur Rahman Afif</footer>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const playArea = document.getElementById('playArea');
+    const question = document.getElementById('question');
+    const success = document.getElementById('success');
+    const againBtn = document.getElementById('againBtn');
+    let moved = false;
+
+    function moveNoButton() {
+      const area = playArea.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+      const maxX = Math.max(0, area.width - btn.width);
+      const maxY = Math.max(0, area.height - btn.height);
+      // প্রথমবার থেকেই বাটনটিকে play-area-র ভেতরে absolute করে রাখা হয়।
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = Math.round(Math.random() * maxX) + 'px';
+      noBtn.style.top = Math.round(Math.random() * maxY) + 'px';
+      moved = true;
+    }
+
+    // কম্পিউটারে মাউস কাছে এলেই পালাবে।
+    noBtn.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') moveNoButton();
+    });
+    // ফোনে NO-তে টাচ করলেই click হওয়ার আগেই সরে যাবে।
+    noBtn.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse') {
+        event.preventDefault();
+        moveNoButton();
+      }
+    });
+    // কোনো কারণে click হলে সেটিও আটকাবে।
+    noBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      moveNoButton();
+    });
+
+    function celebrate() {
+      for (let i = 0; i < 34; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.animationDuration = (2 + Math.random() * 2.2) + 's';
+        piece.style.animationDelay = Math.random() * .7 + 's';
+        piece.style.background = ['#ff5b91','#ffd166','#67d9b0','#9b82ed','#65b9f2'][i % 5];
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5200);
+      }
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floating'; heart.textContent = ['❤️','💖','✨','🎉'][i % 4];
+        heart.style.left = (8 + Math.random() * 84) + 'vw';
+        heart.style.top = (48 + Math.random() * 35) + 'vh';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+
+    yesBtn.addEventListener('click', () => {
+      question.classList.add('hidden');
+      success.classList.remove('hidden');
+      celebrate();
+    });
+    againBtn.addEventListener('click', () => {
+      success.classList.add('hidden');
+      question.classList.remove('hidden');
+      noBtn.removeAttribute('style');
+      moved = false;
+    });
+  </script>
+</body>
+</html>
